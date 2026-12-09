@@ -192,10 +192,12 @@ const CONFIG = {
   updatedAt: "2026-12-09T13:39:38Z",   // set by the EOD routine on every deploy — drives the stale-data warning
 
   /* ---- LIVE FEED (Google Sheet Dashboard tab published as CSV) ----
+     MONTHLY SWITCH: a new Packaging sheet is made each month (e.g. "December Packaging 26").
+     When it changes, paste the new file's Publish-to-web CSV link (Dashboard tab) here.
      numbers: Date, Doors, Revenue                                  */
   live: {
     feeds: {
-      numbers: "https://docs.google.com/spreadsheets/d/e/2PACX-1vTA33cVFITuwmn2jn4JZPJGdxoZCakOsT-1a-pUn0lsYBdKxnq9ycwcw761RsDnD8UPAhQwZ2jJslAv/pub?gid=1044638590&single=true&output=csv"
+      numbers: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSJczUJyVpSeCJ5J-Yfgpffz2P4JvtqHsIjgEfBDv-Im8_-Ca1raX8wlRigcqjEZwRXspuWlDY8-CBh/pub?gid=1044638590&single=true&output=csv"
     },
     pollMinutes: 5,
     headcount: 16,        // normal headcount is 16 (since 10/21) (reduce for call-ins)
