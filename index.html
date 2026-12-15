@@ -189,7 +189,7 @@
 const CONFIG = {
   panelSeconds: 20,
   timeZone: "America/New_York",   // RULE (Logan 11/2): clock + "Lists updated" always show Kentucky time, never the viewing device's zone (TV sometimes flipped to Utah)
-  updatedAt: "2026-12-14T21:09:06Z",   // set by the EOD routine on every deploy — drives the stale-data warning
+  updatedAt: "2026-12-15T14:06:06Z",   // set by the EOD routine on every deploy — drives the stale-data warning
 
   /* ---- LIVE FEED (Google Sheet Dashboard tab published as CSV) ----
      MONTHLY SWITCH: a new Packaging sheet is made each month (e.g. "December Packaging 26").
@@ -210,18 +210,19 @@ const CONFIG = {
 
   /* Dept queue stats + trend vs last EOD run — written by dash_arrays.py */
   deptStats: [
-    {"name": "Assembly", "total": 19, "rush": 1, "overdue": 4},
-    {"name": "Paint/Stain", "total": 55, "rush": 3, "overdue": 8},
-    {"name": "QA", "total": 3, "rush": 1, "overdue": 0},
-    {"name": "Packaging", "total": 10, "rush": 1, "overdue": 2}
+    {"name": "Assembly", "total": 20, "rush": 1, "overdue": 4},
+    {"name": "Paint/Stain", "total": 59, "rush": 4, "overdue": 9},
+    {"name": "QA", "total": 2, "rush": 0, "overdue": 0},
+    {"name": "Packaging", "total": 6, "rush": 1, "overdue": 2}
   ],
-  trends: {"Assembly": 4, "Paint/Stain": 3, "QA": -2, "Packaging": -6, "Sanding/Assembly": 4},
+  trends: {"Assembly": 1, "Paint/Stain": 4, "QA": -1, "Packaging": -4, "Sanding/Assembly": 1},
   /* Optional extras filled by the EOD routine from real sources only: winOfDay (text), recutsWeek (number) */
-  extras: {"winOfDay": "Mill hit target: 27 face frames cut"},
+  extras: {},
 
   /* Paint priorities — refreshed nightly from the Trello Paint/Stain list
      during the EOD run, sorted RUSH/overdue first. Empty = panel skipped. */
   paint: [
+    {"order": "102679", "customer": "Van", "finish": "Stain - Natural", "due": "12/8", "status": "rush"},
     {"order": "101686", "customer": "Neely", "finish": "Stain - Walnut", "due": "12/11", "status": "rush"},
     {"order": "102351B", "customer": "Rogers", "finish": "Paint - White", "due": "12/11", "status": "rush"},
     {"order": "102264", "customer": "Sharp", "finish": "Paint - Black", "due": "12/22", "status": "rush"},
@@ -239,6 +240,7 @@ const CONFIG = {
     {"order": "101778", "customer": "Liu", "finish": "Stain - Natural", "due": "12/24", "status": ""},
     {"order": "101024A", "customer": "Gastineau", "finish": "Stain - Natural", "due": "12/25", "status": ""},
     {"order": "33764214", "customer": "GCC", "finish": "Paint - White", "due": "12/25", "status": ""},
+    {"order": "101924A", "customer": "Houff", "finish": "Primer Only", "due": "12/26", "status": ""},
     {"order": "33861293", "customer": "GCC", "finish": "Paint - White", "due": "12/26", "status": ""},
     {"order": "34645910", "customer": "GCC", "finish": "Paint - White", "due": "12/27", "status": ""},
     {"order": "34824177", "customer": "GCC", "finish": "Stain - Walnut", "due": "12/27", "status": ""},
@@ -247,8 +249,10 @@ const CONFIG = {
     {"order": "34921568", "customer": "GCC", "finish": "Paint - White", "due": "12/28", "status": ""},
     {"order": "34978529", "customer": "GCC", "finish": "Paint - White", "due": "12/28", "status": ""},
     {"order": "35634088", "customer": "GCC", "finish": "-", "due": "12/28", "status": ""},
+    {"order": "102114A", "customer": "Houska", "finish": "Primer Only", "due": "12/29", "status": ""},
     {"order": "101761A", "customer": "Colon", "finish": "Paint - White", "due": "12/31", "status": ""},
     {"order": "101572", "customer": "Altendorf", "finish": "Paint - Black", "due": "1/1", "status": ""},
+    {"order": "101852B", "customer": "Carter", "finish": "Stain - Natural", "due": "1/2", "status": ""},
     {"order": "101767", "customer": "Carter", "finish": "Stain - Burnt Coal", "due": "1/2", "status": ""},
     {"order": "99993", "customer": "Petersen", "finish": "Stain - Clear", "due": "1/5", "status": ""},
     {"order": "102548", "customer": "Radhaykissoon", "finish": "Paint - Black", "due": "1/5", "status": ""},
@@ -285,36 +289,40 @@ const CONFIG = {
     {"order": "100444", "customer": "Methot", "dept": "Assembly", "doors": 1, "due": "12/4", "status": "overdue"},
     {"order": "100334", "customer": "Fishman", "dept": "Assembly", "doors": 1, "due": "12/8", "status": "overdue"},
     {"order": "100355A", "customer": "Miller", "dept": "Assembly", "doors": 1, "due": "12/11", "status": "overdue"},
-    {"order": "100941", "customer": "Perry", "dept": "Assembly", "doors": 1, "due": "12/15", "status": ""},
+    {"order": "100941", "customer": "Perry", "dept": "Assembly", "doors": 1, "due": "12/15", "status": "today"},
     {"order": "101820", "customer": "King", "dept": "Assembly", "doors": 1, "due": "12/16", "status": ""},
     {"order": "101174", "customer": "Langeno", "dept": "Assembly", "doors": 1, "due": "12/17", "status": ""},
     {"order": "100811A", "customer": "Sever", "dept": "Assembly", "doors": 1, "due": "12/17", "status": ""},
     {"order": "101051", "customer": "Lendino", "dept": "Assembly", "doors": 1, "due": "12/23", "status": ""},
     {"order": "102401", "customer": "Hamilton", "dept": "Assembly", "doors": 1, "due": "12/23", "status": ""},
     {"order": "102392", "customer": "Treubig", "dept": "Assembly", "doors": 1, "due": "12/23", "status": ""},
-    {"order": "101050", "customer": "Caravette", "dept": "Assembly", "doors": 2, "due": "12/24", "status": ""},
     {"order": "100648B", "customer": "McSpiritt", "dept": "Assembly", "doors": 1, "due": "12/25", "status": ""},
     {"order": "102355A", "customer": "Curreri", "dept": "Assembly", "doors": 1, "due": "12/26", "status": ""},
+    {"order": "101050", "customer": "Caravette", "dept": "Assembly", "doors": 2, "due": "12/29", "status": ""},
+    {"order": "101832", "customer": "Thornock", "dept": "Assembly", "doors": 2, "due": "1/5", "status": ""},
+    {"order": "102000", "customer": "Honiotes", "dept": "Assembly", "doors": 1, "due": "1/8", "status": ""},
     {"order": "102284A", "customer": "Macone", "dept": "Assembly", "doors": 1, "due": "1/18", "status": ""},
-    {"order": "102470A", "customer": "Mcginty", "dept": "Assembly", "doors": 1, "due": "1/19", "status": ""},
-    {"order": "102566A", "customer": "Uzer", "dept": "Assembly", "doors": 1, "due": "1/19", "status": ""},
+    {"order": "102475", "customer": "Odom", "dept": "Assembly", "doors": 2, "due": "1/19", "status": ""},
     {"order": "102175A", "customer": "Forst", "dept": "Assembly", "doors": 1, "due": "", "status": ""}
   ],
 
   priorities: [
+    {"order": "102679", "customer": "Van", "dept": "Paint/Stain", "status": "rush"},
     {"order": "101686", "customer": "Neely", "dept": "Paint/Stain", "status": "rush"},
     {"order": "102351B", "customer": "Rogers", "dept": "Paint/Stain", "status": "rush"},
     {"order": "101821", "customer": "Miller", "dept": "Assembly", "status": "rush"},
     {"order": "102264", "customer": "Sharp", "dept": "Paint/Stain", "status": "rush"},
-    {"order": "102601A", "customer": "James", "dept": "QA", "status": "rush"},
-    {"order": "102675", "customer": "Smith", "dept": "Packaging", "status": "rush"},
     {"order": "96013", "customer": "Morrow", "dept": "Packaging", "status": "overdue"},
-    {"order": "99729", "customer": "Herr", "dept": "Paint/Stain", "status": "overdue"}
+    {"order": "99729", "customer": "Herr", "dept": "Paint/Stain", "status": "overdue"},
+    {"order": "99874A", "customer": "Sykes", "dept": "Packaging", "status": "overdue"}
   ],
 
   // Active KY warranty orders — updated nightly with the EOD run ([] = celebration slide: 0 production warranties)
   warranties: [
-
+    {"order": "103379 / 97354A", "issue": "Missing lock bars + crown entablature", "dept": "QA", "status": "inprogress", "photo": "warranty-103379.jpg", "note": "No lock bar in the final inspection photo. Lock bars and ALL hardware must be clearly visible in that photo — it's our proof."},
+    {"order": "103407 / 98222B", "issue": "2 nosed shelves stuck together — custom paint not fully cured before packaging", "dept": "Paint/Stain", "status": "inprogress", "photo": "warranty-103407.jpg", "note": "Custom paint needs full cure time before it gets wrapped. If it's still tacky, it doesn't get packed."},
+    {"order": "103537 / 100688", "issue": "Missing left rear side casing", "dept": "QA", "status": "inprogress", "photo": "warranty-103537.jpg", "note": "Casing wasn't in QA's inspection photos. Every casing piece gets laid out and photographed before the box closes."},
+    {"order": "103579 / 100882", "issue": "Missing 8 confirmat screws", "dept": "QA", "status": "inprogress", "photo": "warranty-103579.jpg", "note": "No confirmat screws in the final hardware photo. Check hardware against the work order before signing off."}
   ],
 
   ticker: [
