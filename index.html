@@ -189,7 +189,7 @@
 const CONFIG = {
   panelSeconds: 20,
   timeZone: "America/New_York",   // RULE (Logan 11/2): clock + "Lists updated" always show Kentucky time, never the viewing device's zone (TV sometimes flipped to Utah)
-  updatedAt: "2026-12-21T12:01:23Z",   // set by the EOD routine on every deploy — drives the stale-data warning
+  updatedAt: "2026-12-21T21:08:57Z",   // set by the EOD routine on every deploy — drives the stale-data warning
 
   /* ---- LIVE FEED (Google Sheet Dashboard tab published as CSV) ----
      MONTHLY SWITCH: a new Packaging sheet is made each month (e.g. "December Packaging 26").
@@ -210,14 +210,14 @@ const CONFIG = {
 
   /* Dept queue stats + trend vs last EOD run — written by dash_arrays.py */
   deptStats: [
-    {"name": "Assembly", "total": 35, "rush": 1, "overdue": 4},
-    {"name": "Paint/Stain", "total": 47, "rush": 3, "overdue": 9},
-    {"name": "QA", "total": 3, "rush": 0, "overdue": 2},
-    {"name": "Packaging", "total": 3, "rush": 0, "overdue": 1}
+    {"name": "Assembly", "total": 42, "rush": 3, "overdue": 6},
+    {"name": "Paint/Stain", "total": 42, "rush": 4, "overdue": 9},
+    {"name": "QA", "total": 1, "rush": 0, "overdue": 0},
+    {"name": "Packaging", "total": 11, "rush": 0, "overdue": 2}
   ],
-  trends: {"Assembly": -2, "Paint/Stain": 1, "QA": 1, "Packaging": 0, "Sanding/Assembly": -2},
+  trends: {"Assembly": 5, "Paint/Stain": -4, "QA": -1, "Packaging": 8, "Sanding/Assembly": 5},
   /* Optional extras filled by the EOD routine from real sources only: winOfDay (text), recutsWeek (number) */
-  extras: {},
+  extras: {"winOfDay": "Paint/Stain hit goal: 9 done vs goal of 8", "recutsWeek": 4},
 
   /* Paint priorities — refreshed nightly from the Trello Paint/Stain list
      during the EOD run, sorted RUSH/overdue first. Empty = panel skipped. */
@@ -225,14 +225,13 @@ const CONFIG = {
     {"order": "102679", "customer": "Van", "finish": "Stain - Natural", "due": "12/8", "status": "rush"},
     {"order": "101686", "customer": "Neely", "finish": "Stain - Walnut", "due": "12/11", "status": "rush"},
     {"order": "102351B", "customer": "Rogers", "finish": "Paint - White", "due": "12/11", "status": "rush"},
+    {"order": "102393A", "customer": "Langford", "finish": "Paint - White", "due": "12/28", "status": "rush"},
     {"order": "99004", "customer": "Medeiros", "finish": "Stain - Walnut", "due": "11/13", "status": "overdue"},
     {"order": "100444", "customer": "Methot", "finish": "Stain - Natural", "due": "12/4", "status": "overdue"},
     {"order": "99747A", "customer": "Collins", "finish": "Paint - Black", "due": "12/7", "status": "overdue"},
     {"order": "101875", "customer": "Coffin", "finish": "Stain - Clear", "due": "12/8", "status": "overdue"},
-    {"order": "102635", "customer": "Pierce", "finish": "Paint - White", "due": "12/10", "status": "overdue"},
+    {"order": "100642", "customer": "Barnhart", "finish": "Paint - Black", "due": "12/17", "status": "overdue"},
     {"order": "100797A", "customer": "Mccallister", "finish": "Stain - Natural", "due": "12/18", "status": "overdue"},
-    {"order": "101778", "customer": "Liu", "finish": "Stain - Natural", "due": "12/24", "status": ""},
-    {"order": "34645910", "customer": "GCC", "finish": "Paint - White", "due": "12/27", "status": ""},
     {"order": "34824177", "customer": "GCC", "finish": "Stain - Walnut", "due": "12/27", "status": ""},
     {"order": "35634088", "customer": "GCC", "finish": "-", "due": "12/28", "status": ""},
     {"order": "102114A", "customer": "Houska", "finish": "Primer Only", "due": "12/29", "status": ""},
@@ -247,24 +246,20 @@ const CONFIG = {
     {"order": "101812", "customer": "Armstrong", "finish": "Paint - Black", "due": "1/6", "status": ""},
     {"order": "101532A", "customer": "Frazin", "finish": "Stain - Burnt Coal", "due": "1/8", "status": ""},
     {"order": "101855", "customer": "Brennan", "finish": "Stain - Walnut", "due": "1/8", "status": ""},
-    {"order": "101961", "customer": "Tedstone", "finish": "Stain - Walnut", "due": "1/8", "status": ""},
     {"order": "102216", "customer": "Calhoun", "finish": "Paint - White", "due": "1/11", "status": ""},
     {"order": "102330", "customer": "Reinhardt", "finish": "Stain - Walnut", "due": "1/12", "status": ""},
     {"order": "102038", "customer": "Kluesner", "finish": "Paint - White", "due": "1/12", "status": ""},
     {"order": "102152", "customer": "Land", "finish": "-", "due": "1/12", "status": ""},
     {"order": "102414", "customer": "Brown", "finish": "Paint - Black", "due": "1/13", "status": ""},
-    {"order": "102425", "customer": "Hurt", "finish": "Paint - White", "due": "1/13", "status": ""},
     {"order": "102366", "customer": "Wells", "finish": "Paint - Black", "due": "1/14", "status": ""},
     {"order": "102437", "customer": "Melichar", "finish": "Paint - Black", "due": "1/14", "status": ""},
     {"order": "102528A", "customer": "Scott", "finish": "Paint - Black", "due": "1/15", "status": ""},
     {"order": "102549A", "customer": "Hamilton", "finish": "Unfinished", "due": "1/18", "status": ""},
     {"order": "102540", "customer": "Kavanaugh", "finish": "Stain - Clear", "due": "1/18", "status": ""},
-    {"order": "102564A", "customer": "Henderson", "finish": "Stain - Walnut", "due": "1/18", "status": ""},
     {"order": "102489", "customer": "Ingram", "finish": "Paint - White", "due": "1/18", "status": ""},
     {"order": "102610", "customer": "Halvorsen", "finish": "Paint - White", "due": "1/18", "status": ""},
     {"order": "102299A", "customer": "Hughes", "finish": "Paint - White", "due": "1/18", "status": ""},
     {"order": "102471A", "customer": "Doerr", "finish": "Stain - Walnut", "due": "1/18", "status": ""},
-    {"order": "102411", "customer": "Shah", "finish": "Stain - Walnut", "due": "1/19", "status": ""},
     {"order": "102712", "customer": "Hoffman", "finish": "Paint - Black", "due": "1/19", "status": ""},
     {"order": "102494A", "customer": "Bostick", "finish": "Stain - Walnut", "due": "1/20", "status": ""},
     {"order": "102714", "customer": "McRae", "finish": "Paint - White", "due": "1/20", "status": ""},
@@ -272,40 +267,47 @@ const CONFIG = {
   ],
 
   building: [
+    {"order": "103053", "customer": "Stone", "dept": "Assembly", "doors": 1, "due": "12/17", "status": "rush"},
     {"order": "102264", "customer": "Sharp", "dept": "Assembly", "doors": 1, "due": "12/22", "status": "rush"},
+    {"order": "102590", "customer": "Johnson", "dept": "Assembly", "doors": 1, "due": "12/23", "status": "rush"},
+    {"order": "102635", "customer": "Pierce", "dept": "Assembly", "doors": 2, "due": "12/10", "status": "overdue"},
     {"order": "100355A", "customer": "Miller", "dept": "Assembly", "doors": 1, "due": "12/11", "status": "overdue"},
-    {"order": "103298", "customer": "Brown", "dept": "Assembly", "doors": 1, "due": "12/16", "status": "overdue"},
     {"order": "100811A", "customer": "Sever", "dept": "Assembly", "doors": 1, "due": "12/17", "status": "overdue"},
+    {"order": "103279", "customer": "Horne", "dept": "Assembly", "doors": 1, "due": "12/17", "status": "overdue"},
     {"order": "102194", "customer": "Koutsos", "dept": "Assembly", "doors": 1, "due": "12/19", "status": "overdue"},
+    {"order": "102074", "customer": "Sjurseth", "dept": "Assembly", "doors": 1, "due": "12/21", "status": "today"},
+    {"order": "102127", "customer": "Grodotz", "dept": "Assembly", "doors": 1, "due": "12/22", "status": ""},
     {"order": "101051", "customer": "Lendino", "dept": "Assembly", "doors": 1, "due": "12/23", "status": ""},
+    {"order": "101778", "customer": "Liu", "dept": "Assembly", "doors": 1, "due": "12/24", "status": ""},
+    {"order": "102286", "customer": "Burroughs", "dept": "Assembly", "doors": 1, "due": "12/24", "status": ""},
     {"order": "101024A", "customer": "Gastineau", "dept": "Assembly", "doors": 1, "due": "12/25", "status": ""},
-    {"order": "33764214", "customer": "GCC", "dept": "Assembly", "doors": 1, "due": "12/25", "status": ""},
     {"order": "33861293", "customer": "GCC", "dept": "Assembly", "doors": 1, "due": "12/26", "status": ""},
+    {"order": "34797418", "customer": "GCC", "dept": "Assembly", "doors": 1, "due": "12/27", "status": ""},
     {"order": "34873904", "customer": "GCC", "dept": "Assembly", "doors": 1, "due": "12/28", "status": ""},
     {"order": "34921568", "customer": "GCC", "dept": "Assembly", "doors": 1, "due": "12/28", "status": ""},
     {"order": "34926389", "customer": "GCC", "dept": "Assembly", "doors": 1, "due": "12/28", "status": ""},
-    {"order": "34978529", "customer": "GCC", "dept": "Assembly", "doors": 1, "due": "12/28", "status": ""},
     {"order": "101050", "customer": "Caravette", "dept": "Assembly", "doors": 2, "due": "12/29", "status": ""},
-    {"order": "35944907", "customer": "GCC", "dept": "Assembly", "doors": 1, "due": "12/29", "status": ""},
-    {"order": "102560", "customer": "Hall", "dept": "Assembly", "doors": 1, "due": "12/29", "status": ""},
-    {"order": "102230A", "customer": "Heldrich", "dept": "Assembly", "doors": 1, "due": "12/30", "status": ""},
-    {"order": "36737417", "customer": "GCC", "dept": "Assembly", "doors": 1, "due": "12/30", "status": ""},
     {"order": "37627891", "customer": "GCC", "dept": "Assembly", "doors": 1, "due": "12/31", "status": ""},
-    {"order": "37732298", "customer": "GCC", "dept": "Assembly", "doors": 1, "due": "12/31", "status": ""},
-    {"order": "37724536", "customer": "GCC", "dept": "Assembly", "doors": 1, "due": "12/31", "status": ""},
-    {"order": "37972953", "customer": "GCC", "dept": "Assembly", "doors": 1, "due": "1/1", "status": ""},
+    {"order": "102843", "customer": "Swern", "dept": "Assembly", "doors": 1, "due": "12/31", "status": ""},
+    {"order": "102597", "customer": "Doheny", "dept": "Assembly", "doors": 1, "due": "12/31", "status": ""},
+    {"order": "102763A", "customer": "Schaub", "dept": "Assembly", "doors": 2, "due": "12/31", "status": ""},
     {"order": "38655209", "customer": "GCC", "dept": "Assembly", "doors": 1, "due": "1/1", "status": ""},
     {"order": "38755439", "customer": "GCC", "dept": "Assembly", "doors": 1, "due": "1/1", "status": ""},
-    {"order": "38641946", "customer": "GCC", "dept": "Assembly", "doors": 1, "due": "1/1", "status": ""},
-    {"order": "57519349", "customer": "DB", "dept": "Assembly", "doors": 1, "due": "1/2", "status": ""},
+    {"order": "102879", "customer": "Deen", "dept": "Assembly", "doors": 2, "due": "1/1", "status": ""},
+    {"order": "38949884", "customer": "GCC", "dept": "Assembly", "doors": 1, "due": "1/2", "status": ""},
+    {"order": "38908806", "customer": "GCC", "dept": "Assembly", "doors": 1, "due": "1/2", "status": ""},
+    {"order": "26501277", "customer": "DB", "dept": "Assembly", "doors": 1, "due": "1/3", "status": ""},
+    {"order": "39706543", "customer": "GCC", "dept": "Assembly", "doors": 1, "due": "1/3", "status": ""},
     {"order": "101827", "customer": "Oettinger", "dept": "Assembly", "doors": 1, "due": "1/6", "status": ""},
     {"order": "101766A", "customer": "Poe", "dept": "Assembly", "doors": 1, "due": "1/6", "status": ""},
     {"order": "102732", "customer": "Sands", "dept": "Assembly", "doors": 1, "due": "1/7", "status": ""},
+    {"order": "101961", "customer": "Tedstone", "dept": "Assembly", "doors": 1, "due": "1/8", "status": ""},
     {"order": "101977A", "customer": "Koenig", "dept": "Assembly", "doors": 1, "due": "1/8", "status": ""},
     {"order": "102320", "customer": "Faatz", "dept": "Assembly", "doors": 1, "due": "1/13", "status": ""},
+    {"order": "102564A", "customer": "Henderson", "dept": "Assembly", "doors": 1, "due": "1/18", "status": ""},
     {"order": "102632A", "customer": "Wainwright", "dept": "Assembly", "doors": 1, "due": "1/18", "status": ""},
-    {"order": "102885A", "customer": "Fletcher", "dept": "Assembly", "doors": 1, "due": "1/21", "status": ""},
-    {"order": "102612A", "customer": "Reed", "dept": "Assembly", "doors": 1, "due": "1/21", "status": ""},
+    {"order": "102411", "customer": "Shah", "dept": "Assembly", "doors": 1, "due": "1/19", "status": ""},
+    {"order": "102798", "customer": "Vermeer", "dept": "Assembly", "doors": 1, "due": "1/22", "status": ""},
     {"order": "102175A", "customer": "Forst", "dept": "Assembly", "doors": 1, "due": "", "status": ""}
   ],
 
@@ -313,11 +315,11 @@ const CONFIG = {
     {"order": "102679", "customer": "Van", "dept": "Paint/Stain", "status": "rush"},
     {"order": "101686", "customer": "Neely", "dept": "Paint/Stain", "status": "rush"},
     {"order": "102351B", "customer": "Rogers", "dept": "Paint/Stain", "status": "rush"},
+    {"order": "103053", "customer": "Stone", "dept": "Assembly", "status": "rush"},
     {"order": "102264", "customer": "Sharp", "dept": "Assembly", "status": "rush"},
-    {"order": "96013", "customer": "Morrow", "dept": "Packaging", "status": "overdue"},
-    {"order": "99729", "customer": "Herr", "dept": "QA", "status": "overdue"},
-    {"order": "99004", "customer": "Medeiros", "dept": "Paint/Stain", "status": "overdue"},
-    {"order": "100444", "customer": "Methot", "dept": "Paint/Stain", "status": "overdue"}
+    {"order": "102590", "customer": "Johnson", "dept": "Assembly", "status": "rush"},
+    {"order": "102393A", "customer": "Langford", "dept": "Paint/Stain", "status": "rush"},
+    {"order": "96013", "customer": "Morrow", "dept": "Packaging", "status": "overdue"}
   ],
 
   // Active KY warranty orders — updated nightly with the EOD run ([] = celebration slide: 0 production warranties)
